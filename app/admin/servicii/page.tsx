@@ -67,7 +67,11 @@ export default function AdminServicesPage() {
     if (!confirm("Sigur doriți să ștergeți acest serviciu?")) return;
 
     try {
-      await secureFetch(`/api/admin/services/${id}`, { method: "DELETE" });
+      const res = await secureFetch(`/api/admin/services/${id}`, { method: "DELETE" });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        alert(data.error || "Serviciul nu a putut fi șters.");
+      }
       fetchServices();
     } catch (error) {
       console.error("Error deleting service:", error);

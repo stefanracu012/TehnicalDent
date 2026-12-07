@@ -78,6 +78,7 @@ export async function POST(request: Request) {
         category: body.category,
         price: body.price != null && body.price !== "" ? parseFloat(body.price) : null,
         discountPrice: body.discountPrice != null && body.discountPrice !== "" ? parseFloat(body.discountPrice) : null,
+        assistantNote: body.assistantNote ? String(body.assistantNote) : null,
         order: body.order || 0,
         isActive: body.isActive ?? true,
         translations: body.translations || null,

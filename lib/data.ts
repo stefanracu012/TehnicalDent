@@ -371,6 +371,8 @@ export async function getServices(): Promise<Service[]> {
     if (services.length > 0) {
       return services.map((s) => ({
         ...s,
+        // Written for the assistant; the site has no use for it in its pages.
+        assistantNote: undefined,
         images: Array.isArray(s.images) ? s.images.filter(Boolean) : [],
         benefits: Array.isArray(s.benefits) ? s.benefits.filter(Boolean) : [],
       })) as Service[];

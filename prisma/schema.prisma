@@ -140,6 +140,11 @@ model Service {
   // The exact wording where a single number will not do: "1000-1200 lei",
   // "+800 lei". price keeps the lower bound so sorting still works.
   priceNote    String?
+  // What the price includes and what it does not, in the clinic's words
+  // ("Amprentarea nu intră în preț"). The assistant says about inclusions only
+  // what is written here — it once told a patient that a crown's offer price
+  // covered the impression and cementing, which nobody had said.
+  assistantNote String?
   order        Int      @default(0)
   isActive     Boolean  @default(true)
   translations Json?

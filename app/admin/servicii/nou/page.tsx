@@ -29,6 +29,7 @@ export default function NewServicePage() {
     category: "",
     price: "" as string | number,
     discountPrice: "" as string | number,
+    assistantNote: "",
     duration: 30,
     bookable: true,
     order: 0,
@@ -484,6 +485,25 @@ export default function NewServicePage() {
                     </span>
                   </label>
                 </div>
+              </div>
+            )}
+
+            {activeLocale === "ro" && (
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
+                  Ce include / nu include prețul
+                </label>
+                <textarea
+                  rows={2}
+                  maxLength={400}
+                  value={formData.assistantNote}
+                  onChange={(e) => setFormData((p) => ({ ...p, assistantNote: e.target.value }))}
+                  placeholder="ex: Cimentarea este inclusă. Amprentarea nu intră în preț."
+                  className="w-full border border-border px-4 py-3 focus:border-foreground focus:outline-none"
+                />
+                <p className="text-xs text-muted-foreground mt-1">
+                  Asistentul spune pacienților despre preț doar ce scrie aici. Dacă lăsați gol, trimite întrebarea la recepție.
+                </p>
               </div>
             )}
 

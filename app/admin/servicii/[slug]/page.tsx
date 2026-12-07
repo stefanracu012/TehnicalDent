@@ -23,6 +23,7 @@ interface ServiceForm {
   category: string;
   price: string | number;
   discountPrice: string | number;
+  assistantNote: string;
   duration: number;
   bookable: boolean;
   order: number;
@@ -55,6 +56,7 @@ export default function EditServicePage({
     category: "",
     price: "",
     discountPrice: "",
+    assistantNote: "",
     duration: 30,
     bookable: true,
     order: 0,
@@ -172,6 +174,7 @@ export default function EditServicePage({
         category: service.category,
         price: service.price ?? "",
         discountPrice: service.discountPrice ?? "",
+        assistantNote: service.assistantNote ?? "",
         duration: service.duration ?? 30,
         bookable: service.bookable ?? true,
         order: service.order,
@@ -559,6 +562,25 @@ export default function EditServicePage({
                     </span>
                   </label>
                 </div>
+              </div>
+            )}
+
+            {activeLocale === "ro" && (
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
+                  Ce include / nu include prețul
+                </label>
+                <textarea
+                  rows={2}
+                  maxLength={400}
+                  value={formData.assistantNote}
+                  onChange={(e) => setFormData((p) => ({ ...p, assistantNote: e.target.value }))}
+                  placeholder="ex: Cimentarea este inclusă. Amprentarea nu intră în preț."
+                  className="w-full border border-border px-4 py-3 focus:border-foreground focus:outline-none"
+                />
+                <p className="text-xs text-muted-foreground mt-1">
+                  Asistentul spune pacienților despre preț doar ce scrie aici. Dacă lăsați gol, trimite întrebarea la recepție.
+                </p>
               </div>
             )}
 

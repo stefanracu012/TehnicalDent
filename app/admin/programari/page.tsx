@@ -700,6 +700,8 @@ function AppointmentForm({
   const [freeSlots, setFreeSlots] = useState<Record<string, number[]>>({});
   const [teamMemberId, setTeamMemberId] = useState(editing?.teamMemberId || "");
   const [slotsLoading, setSlotsLoading] = useState(false);
+  const [doctorsFailed, setDoctorsFailed] = useState(false);
+  const [doctorsRetry, setDoctorsRetry] = useState(0);
 
   const [patientQuery, setPatientQuery] = useState(editing?.patient.name || "");
   const [patientResults, setPatientResults] = useState<Patient[]>([]);
@@ -756,15 +758,19 @@ function AppointmentForm({
     setSlotsLoading(true);
     const qs = new URLSearchParams({ date: day });
     if (editing) qs.set("excludeAppointmentId", editing.id);
+    setDoctorsFailed(false);
     secureFetch(`/api/admin/appointments/free-slots?${qs}`)
-      .then((r) => r.json())
-      .then((d) => {
-        setDoctors(Array.isArray(d.doctors) ? d.doctors : []);
+      .then(async (r) => {
+        const d = await r.json();
+        if (!r.ok || !Array.isArray(d.doctors)) throw new Error(d.error || "nu s-au încărcat");
+        setDoctors(d.doctors);
         setFreeSlots(d.slots || {});
       })
-      .catch(() => {})
+      // Silently, the list showed only "fără doctor alocat" and reception did
+      // not know whether there were no doctors or no connection.
+      .catch(() => setDoctorsFailed(true))
       .finally(() => setSlotsLoading(false));
-  }, [dateTime, editing]);
+  }, [dateTime, editing, doctorsRetry]);
 
   // Patient search
   useEffect(() => {
@@ -841,7 +847,15 @@ function AppointmentForm({
       if (!r.ok) throw new Error(d.error || "Eroare salvare");
       onSaved();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Eroare");
+      // A request that never reached the server: Safari says "Load failed",
+      // Chrome "Failed to fetch" — neither means anything to reception.
+      setError(
+        err instanceof TypeError
+          ? "Nu am putut ajunge la server. Verificați internetul și apăsați din nou. Dacă se repetă, reîncărcați pagina."
+          : err instanceof Error
+            ? err.message
+            : "Eroare",
+      );
     } finally {
       setSaving(false);
     }
@@ -1017,9 +1031,18 @@ function AppointmentForm({
                 </option>
               ))}
             </select>
+            {doctorsFailed && (
+              <p className="text-xs text-red-700 mt-1" role="alert">
+                Lista medicilor nu s-a încărcat (conexiune la internet).{" "}
+                <button type="button" onClick={() => setDoctorsRetry((n) => n + 1)} className="underline font-medium">
+                  Reîncarcă
+                </button>
+              </p>
+            )}
             <p className="text-[11px] text-muted-foreground mt-1">
               Alocarea unui doctor rezervă intervalul, astfel încât altcineva
-              să nu poată programa în același timp.
+              să nu poată programa în același timp. Fără doctor, ora rămâne
+              liberă pentru asistent și pentru site.
             </p>
           </div>
 

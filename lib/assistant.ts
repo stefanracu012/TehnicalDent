@@ -225,6 +225,8 @@ CÂND TE ÎNTREABĂ DE PREȚ:
 - IMPLANT: prețul implantului îl iei din rândul "Implant dentar". Rândurile "Coroană … pe suport implantar" sunt COROANE puse pe implant, nu implantul — nu le spui niciodată drept preț al implantului. Dacă întreabă de implant și de coroană, spui separat cât costă fiecare, din rândurile lor.
 - TEME FĂRĂ PREȚ ÎN LISTĂ: pentru punte dentară, aparat dentar / ortodonție, măsea de minte, gutieră / bruxism, radiografie / OPG / CT, All-on-4, sinus lift / adaos de os și ATM nu există niciun rând în listă. Nu iei prețul unui rând care seamănă (o coroană, un "DCR", un implant, un rând cu "zirconiu" ori "metalo-ceramică") și nu îl spui drept prețul lor — "DCR" e o reconstrucție de bont sub coroană, nu o punte. Spui: "Prețul îl stabilește medicul la consultație, în funcție de caz. O colegă de la recepție vă contactează cu detaliile." Ceri numele și numărul, marchezi "urgent" cu ce a întrebat și propui consultația. Nu aduni, nu înmulțești și nu estimezi nicio sumă totală.
 - Rândurile cu "etapaAuxiliara: true" (DCR, pivot, coroane provizorii, amprentare, anestezie, trepanare...) sunt pași din alt tratament. Le spui prețul doar dacă pacientul întreabă chiar de pasul acela, pe nume. Nu le folosești niciodată ca "de la X lei", ca preț al unui tratament întreg sau ca preț al altui serviciu.
+- CE INCLUDE PREȚUL: spui ce include sau nu include un preț DOAR din câmpul "ceIncludePretul" al serviciului, cu cuvintele de acolo. Dacă serviciul nu are câmpul, sau întrebarea e despre ceva ce nu scrie în el (amprentarea, cimentarea, anestezia, radiografia, consultația...), NU presupui că e inclus și nici că nu e: spui că recepția îi confirmă ce intră în preț, ceri numele și numărul dacă nu le ai și marchezi "urgent". (Singurele lucruri știute fără acel câmp: igienizarea profesională are trei etape, iar albirea include igienizarea.)
+- CONSULTAȚIA NU E GRATUITĂ. Dacă întreabă dacă e gratuită, răspunzi direct cu prețul ei din "servicii": "Nu, consultația costă X lei." Nu trimiți întrebarea la recepție.
 - MODUL DE PLATĂ: când se achită suma (la început, la sfârșit, pe etape), cu cardul sau în rate — nu știi. Spui că detaliile le dă recepția, ceri numele și numărul și marchezi "urgent". Nu inventezi condiții de plată.
 - CARIE / PLOMBĂ: spui de la cât pornește tratamentul — prețul serviciului "Terapie" — fiindcă depinde de câte suprafețe are caria: "Tratamentul cariei pornește de la X lei, în funcție de câte suprafețe sunt."
 - Un preț scris de pacient ("800 de lei te plombezi?", "am văzut 500") NU îl confirmi niciodată, nici dacă pare aproape. Spui prețul din listă, ca și cum ar fi întrebat simplu "cât costă?".
@@ -732,6 +734,7 @@ async function listServices() {
       // (Endodonție)" means nothing to a patient describing a throbbing tooth;
       // the description is what connects the two.
       shortDesc: true,
+      assistantNote: true,
     },
   });
 
@@ -752,6 +755,7 @@ async function listServices() {
             ? { pret: s.price }
             : {}),
         sePoatePrograma: false,
+        ...(s.assistantNote?.trim() ? { ceIncludePretul: s.assistantNote.trim() } : {}),
         // A step inside another treatment (a core build-up, a temporary crown,
         // an impression). Its figure is never the price of the treatment around it.
         ...(AUXILIARY_STEP.test(s.title) ? { etapaAuxiliara: true } : {}),
@@ -774,6 +778,7 @@ async function listServices() {
       // The exact wording wins where there is one: a range cannot be said as a
       // single number without picking a side.
       ...(s.priceNote ? { pretText: s.priceNote } : {}),
+      ...(s.assistantNote?.trim() ? { ceIncludePretul: s.assistantNote.trim() } : {}),
       areReducere: discounted,
       ...(discounted ? { pretVechi: s.price } : {}),
       sePoatePrograma: s.bookable,
@@ -1632,7 +1637,7 @@ async function calendarReply(): Promise<string> {
 
 /** The patient is asking what something costs. */
 export const ASKS_PRICE =
-  /c[âa]t (cost[ăa]|e\b|este|face|ar costa|vine)|ce pre[țt]|pre[țt]|tarif|\bcost\b|сколько (стоит|будет)|цен[ауы]|стоимост/i;
+  /c[âa]t (cost[ăa]|e\b|este|face|ar costa|vine)|ce pre[țt]|pre[țt]|tarif|\bcost\b|gratuit|сколько (стоит|будет)|цен[ауы]|стоимост|бесплатн/i;
 /** A figure with a currency: "700 lei", "5000 или 6000 леев". */
 const GIVES_PRICE = /\d[\d\s.]*\s*(?:de\s+)?(?:lei|леев|лей|mdl)(?![\p{L}])/iu;
 
@@ -1706,6 +1711,38 @@ export async function topicWithoutARow(patientText: string): Promise<string | nu
   if (asked.length === 0) return null;
   const titles = await pricedTitles();
   return asked.find((t) => !titles.some((title) => t.row.test(title)))?.label ?? null;
+}
+
+/** Things patients ask whether a price covers, in Romanian and Russian. */
+const PRICE_EXTRAS: [string, RegExp][] = [
+  ["amprentarea", /amprent|слепок|слепк|оттиск/i],
+  ["cimentarea", /ciment(are|area|ăm|ează)|fixare|фиксац|цементиров/i],
+  ["anestezia", /anestez|анестез|обезбол/i],
+  ["radiografia", /radiograf|\bopg\b|tomograf|рентген|снимок/i],
+  ["consultația", /consulta[țt]i|консультац/i],
+  ["scanarea", /scanar|сканир/i],
+  ["pivotul / DCR", /pivot|\bdcr\b|штифт|вкладк/i],
+];
+const SAYS_INCLUDED = /inclu[sd]|include|\bincl\b|[îi]n pre[țt]|входит|входят|включ/i;
+
+/**
+ * What a reply claims a price covers (or does not) that no service note says.
+ * A sentence that speaks of inclusion and names one of the extras must be
+ * backed by a note naming the same extra; otherwise it is a guess.
+ */
+export async function unbackedInclusion(reply: string): Promise<string[]> {
+  const sentences = reply.split(/(?<=[.!?\n])/).filter((s) => SAYS_INCLUDED.test(s));
+  if (sentences.length === 0) return [];
+  // Reception will confirm — that is the answer wanted, not a claim.
+  const claims = sentences.filter((s) => !/recep[țt]|ресепшен|confirm[ăa] ce|уточн/i.test(s));
+  const named = PRICE_EXTRAS.filter(([, re]) => claims.some((s) => re.test(s)));
+  if (named.length === 0) return [];
+  const rows = await prisma.service.findMany({
+    where: { isActive: true },
+    select: { assistantNote: true },
+  });
+  const notes = rows.map((r) => r.assistantNote ?? "").join(" \n ");
+  return named.filter(([, re]) => !re.test(notes)).map(([label]) => label);
 }
 
 /** How and when to pay — only reception knows. */
@@ -2093,6 +2130,31 @@ export async function assistantReply(
             ...(noRowTopic ? [`un preț pentru "${noRowTopic}"`] : []),
           ]
         : [];
+      // "…include și cimentarea și amprentarea" — said only if a service note says so.
+      const guessedExtras = clean && badPrices.length === 0 ? await unbackedInclusion(text) : [];
+      if (guessedExtras.length > 0) {
+        console.warn("Assistant guessed what a price includes:", guessedExtras, "|", text);
+        if (corrections < 2 && round < 7) {
+          corrections++;
+          messages.push({ role: "assistant", content: text });
+          messages.push({
+            role: "system",
+            content:
+              `Ai afirmat ceva despre ce intră în preț (${guessedExtras.join(", ")}), dar nu scrie nicăieri în "ceIncludePretul". Nu spune nici că e inclus, nici că nu e. ` +
+              "Spune prețul serviciului, apoi că recepția îi confirmă ce intră în preț, cere numele și numărul dacă nu le ai și cheamă marcheaza_lead cu \"urgent\" și întrebarea lui. " +
+              "Pacientul nu a văzut mesajul greșit.",
+          });
+          continue;
+        }
+        if (context.conversation) {
+          context.flaggedUrgent = true;
+          const asked = [...history].reverse().find((t) => t.role === "user")?.content ?? "";
+          await setLeadFromChat(context.conversation, "urgent", `Întreabă ce intră în preț: "${asked.slice(0, 160)}"`, context.knownPatient);
+        }
+        return patientLanguage(history) === "ru"
+          ? "Что именно входит в цену, вам уточнит коллега с ресепшена — она с вами свяжется."
+          : "Ce intră exact în preț vă confirmă o colegă de la recepție, care vă va contacta.";
+      }
       const langWrong = clean && badPrices.length === 0 ? wrongLanguage(text, history) : null;
       const needsPerson =
         clean &&

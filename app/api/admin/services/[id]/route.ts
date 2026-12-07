@@ -67,6 +67,20 @@ export async function DELETE(request: Request, { params }: RouteParams) {
   const { id } = await params;
   
   try {
+    // A service with appointments cannot go: they would be left pointing at
+    // nothing. The database refuses, and the panel used to say nothing at all.
+    const booked = await prisma.appointment.count({ where: { serviceId: id } });
+    if (booked > 0) {
+      return NextResponse.json(
+        {
+          error:
+            `Serviciul nu poate fi șters: are ${booked} ${booked === 1 ? "programare" : "programări"} în istoric. ` +
+            "Folosiți „Dezactivează” (nu mai apare la programări) și „Scoate de pe site” (nu mai apare pe site) — istoricul pacienților rămâne.",
+        },
+        { status: 409 },
+      );
+    }
+
     await prisma.service.delete({
       where: { id },
     });
