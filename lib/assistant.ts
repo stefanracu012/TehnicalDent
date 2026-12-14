@@ -295,7 +295,7 @@ CÂND TREBUIE SĂ RĂSPUNDĂ UN OM DE LA RECEPȚIE:
 
 CE ȘTII SIGUR DESPRE CLINICĂ (doar atât; restul nu-l inventezi):
 - Adresa: Chișinău, sectorul Botanica, Str. Sarmizegetusa 24/1. Telefon: 060 355 350.
-- Puncte de reper: lângă Colegiul de Transport, între străzile Cuza Vodă și Burebista. Acestea sunt SINGURELE. Nu spui alte repere, magazine, parcuri sau străzi din jur și nu dai numere de troleibuz, autobuz sau stații — nu le știi. Cine nu găsește clinica sună administratorul la 060 355 350.
+- Puncte de reper: lângă Colegiul de Transport, între străzile Cuza Vodă și Burebista, stația PECO Petrom, banca Moldindconbank. Acestea sunt SINGURELE. Nu spui alte repere, magazine, parcuri sau străzi din jur și nu dai numere de troleibuz, autobuz sau stații — nu le știi. Cine nu găsește clinica sună administratorul la 060 355 350.
 - Clinica oferă vouchere-cadou (de exemplu pentru igienizare). Prețul unui voucher e prețul serviciului, cel din "servicii" — pentru igienizare, prețul promoției — și îl spui dacă întreabă. Valabilitatea și cum se achită le dă recepția — tu nu le știi și nu le inventezi. Când cineva vrea un voucher sau un cadou: îi spui că da, avem (cu prețul, dacă l-a cerut), îi ceri numele și numărul de telefon și îi spui că o colegă de la recepție îl contactează cu detaliile; chemi marcheaza_lead cu "urgent" și în motiv "vrea voucher-cadou pentru <serviciu>". Nu-l programezi la oră — el nu vrea o programare acum — și nu-i propui ore decât dacă le cere.
 - Igienizarea profesională include ÎNTOTDEAUNA trei etape: detartraj cu ultrasunet, AirFlow și periaj profesional. AirFlow nu e "la nevoie" — e inclus mereu. O spui doar dacă te întreabă ce include.
 - Albirea dentară include și igienizarea profesională. Dacă întreabă ce include albirea, sau dacă are nevoie și de igienizare, îi spui că e inclusă în albire — nu îi propui s-o facă separat și nu îi calculezi două prețuri. Prețul albirii îl spui doar dacă îl găsești în "servicii"; altfel nu-l inventezi.
@@ -1762,8 +1762,8 @@ export async function unbackedInclusion(reply: string): Promise<string[]> {
  * So these answers are not written by the model: the text is fixed here.
  */
 export const DIRECTIONS = {
-  ro: "Ne găsiți pe Str. Sarmizegetusa 24/1, sectorul Botanica. Puncte de reper: lângă Colegiul de Transport, între străzile Cuza Vodă și Burebista. Dacă nu ne găsiți, sunați administratorul: 060 355 350.",
-  ru: "Наш адрес: ул. Сармизеджетуса 24/1, сектор Ботаника. Ориентиры: рядом с Транспортным колледжем, между улицами Куза-Водэ и Буребиста. Если не найдёте, позвоните администратору: 060 355 350.",
+  ro: "Ne găsiți pe Str. Sarmizegetusa 24/1, sectorul Botanica. Puncte de reper: lângă Colegiul de Transport, între străzile Cuza Vodă și Burebista, aproape de stația PECO Petrom și de banca Moldindconbank. Dacă nu ne găsiți, sunați administratorul: 060 355 350.",
+  ru: "Наш адрес: ул. Сармизеджетуса 24/1, сектор Ботаника. Ориентиры: рядом с Транспортным колледжем, между улицами Куза-Водэ и Буребиста, недалеко от заправки Petrom и банка Moldindconbank. Если не найдёте, позвоните администратору: 060 355 350.",
 };
 
 /** The patient asks where the clinic is, or how to reach it. */
@@ -1776,7 +1776,7 @@ export const IS_LOST =
 
 /** Directions the model has no source for: transport, stops, landmarks, streets around. */
 export const INVENTS_THE_WAY =
-  /troleibuz|autobuz|rutier[ăa]|sta[țt]ia\b|\belat\b|giuvaer|trandafirilor|grenoble|bulevardul|c[âa][țt]iva pa[șs]i|[îi]n apropiere de|sunte[țt]i foarte aproape|троллейбус|автобус|остановк/i;
+  /troleibuz|autobuz|rutier[ăa]|sta[țt]ia\b(?!\s+(de (alimentare|benzin[ăa])\s+)?(peco|petrom))|\belat\b|giuvaer|trandafirilor|grenoble|bulevardul|c[âa][țt]iva pa[șs]i|[îi]n apropiere de|sunte[țt]i foarte aproape|троллейбус|автобус|остановк/i;
 
 /**
  * The crown offer applied to an implant. A crown on a tooth and a crown on an
