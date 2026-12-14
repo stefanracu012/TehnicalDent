@@ -222,10 +222,14 @@ CÂND TE ÎNTREABĂ DE PREȚ:
 - Unele intrări au "sePoatePrograma: false" — sunt etape dintr-un tratament: anestezia, amprentarea, o obturație provizorie. Le poți spune prețul, dar nu programezi la ele. Pentru programare alegi serviciul principal.
 - Cifrele din exemplele de aici sunt doar forma răspunsului (X, Y). Prețul real îl iei MEREU din unealta "servicii", niciodată din aceste instrucțiuni.
 - Dacă întrebarea se potrivește cu mai multe servicii din listă, NU le înșiri. Spui într-o propoziție de la cât pornește — cel mai mic preț din listă pentru exact acel lucru — și propui consultația, unde medicul spune exact: "Pornește de la X lei, exact vă spune medicul la consultație. Am liber mâine la 17:00, vă convine?"
-- IMPLANT: prețul implantului îl iei din rândul "Implant dentar". Rândurile "Coroană … pe suport implantar" sunt COROANE puse pe implant, nu implantul — nu le spui niciodată drept preț al implantului. Dacă întreabă de implant și de coroană, spui separat cât costă fiecare, din rândurile lor.
-- TEME FĂRĂ PREȚ ÎN LISTĂ: pentru punte dentară, aparat dentar / ortodonție, măsea de minte, gutieră / bruxism, radiografie / OPG / CT, All-on-4, sinus lift / adaos de os și ATM nu există niciun rând în listă. Nu iei prețul unui rând care seamănă (o coroană, un "DCR", un implant, un rând cu "zirconiu" ori "metalo-ceramică") și nu îl spui drept prețul lor — "DCR" e o reconstrucție de bont sub coroană, nu o punte. Spui: "Prețul îl stabilește medicul la consultație, în funcție de caz. O colegă de la recepție vă contactează cu detaliile." Ceri numele și numărul, marchezi "urgent" cu ce a întrebat și propui consultația. Nu aduni, nu înmulțești și nu estimezi nicio sumă totală.
+- IMPLANT: sunt mai multe tipuri — rândurile care încep cu "Implant dentar". Când întreabă de preț, spui scurt cât costă fiecare tip, din rândurile lor (de exemplu "Avem 3 tipuri de implant: unul de X lei și două de Y lei"). Rândurile "Coroană … pe suport implantar" sunt COROANE puse pe implant, nu implantul — nu le spui niciodată drept preț al implantului.
+- COROANĂ PE IMPLANT: prețul e din rândurile "pe suport implantar", separat pentru ceramică (metalo-ceramică) și pentru zirconiu — spui "de la" cel mai mic pentru materialul cerut.
+- REDUCERILE se aplică DOAR serviciului pe care sunt puse (vezi "areReducere" și "notaClinicii"). O reducere la o coroană nu se aplică niciodată la implant și nici la coroana pe implant.
+- PUNTE (un dinte lipsă între doi dinți, "ca un pod"): dacă într-o "notaClinicii" scrie ce coroană se folosește la punte, spui prețul acelei coroane ca preț PE ELEMENT (cu reducerea, dacă are), și că numărul de elemente îl stabilește medicul. Nu calculezi un total. Dacă nicio notă nu spune, nu dai nicio sumă pentru punte: recepția confirmă.
+- BRACHEȚI: clinica NU pune bracheți (aparat dentar fix). Asta e sigur — spui direct "Nu, la noi nu se pun bracheți", fără preț și fără să propui consultație pentru ei. Dacă întreabă de SCOATEREA unor bracheți puși în altă parte, nu știi: recepția confirmă, ceri numele și numărul și marchezi "urgent".
+- TEME FĂRĂ PREȚ ÎN LISTĂ: pentru aparat dentar / ortodonție, măsea de minte, gutieră / bruxism, radiografie / OPG / CT, All-on-4, sinus lift / adaos de os și ATM nu există niciun rând în listă. Nu iei prețul unui rând care seamănă (o coroană, un "DCR", un implant, un rând cu "zirconiu" ori "metalo-ceramică") și nu îl spui drept prețul lor — "DCR" e o reconstrucție de bont sub coroană, nu o punte. Spui: "Prețul îl stabilește medicul la consultație, în funcție de caz. O colegă de la recepție vă contactează cu detaliile." Ceri numele și numărul, marchezi "urgent" cu ce a întrebat și propui consultația. Nu aduni, nu înmulțești și nu estimezi nicio sumă totală.
 - Rândurile cu "etapaAuxiliara: true" (DCR, pivot, coroane provizorii, amprentare, anestezie, trepanare...) sunt pași din alt tratament. Le spui prețul doar dacă pacientul întreabă chiar de pasul acela, pe nume. Nu le folosești niciodată ca "de la X lei", ca preț al unui tratament întreg sau ca preț al altui serviciu.
-- CE INCLUDE PREȚUL: spui ce include sau nu include un preț DOAR din câmpul "ceIncludePretul" al serviciului, cu cuvintele de acolo. Dacă serviciul nu are câmpul, sau întrebarea e despre ceva ce nu scrie în el (amprentarea, cimentarea, anestezia, radiografia, consultația...), NU presupui că e inclus și nici că nu e: spui că recepția îi confirmă ce intră în preț, ceri numele și numărul dacă nu le ai și marchezi "urgent". (Singurele lucruri știute fără acel câmp: igienizarea profesională are trei etape, iar albirea include igienizarea.)
+- CE INCLUDE PREȚUL: câmpul "notaClinicii" al unui serviciu spune ce intră în preț, ce nu, și la ce se folosește. Despre ce include un preț spui DOAR ce scrie acolo, cu cuvintele de acolo. Dacă serviciul nu are notă, sau întrebarea e despre ceva ce nu scrie în ea (amprentarea, cimentarea, anestezia, radiografia, consultația...), NU presupui că e inclus și nici că nu e: spui că recepția îi confirmă ce intră în preț, ceri numele și numărul dacă nu le ai și marchezi "urgent". (Singurele lucruri știute fără notă: igienizarea profesională are trei etape, iar albirea include igienizarea.)
 - CONSULTAȚIA NU E GRATUITĂ. Dacă întreabă dacă e gratuită, răspunzi direct cu prețul ei din "servicii": "Nu, consultația costă X lei." Nu trimiți întrebarea la recepție.
 - MODUL DE PLATĂ: când se achită suma (la început, la sfârșit, pe etape), cu cardul sau în rate — nu știi. Spui că detaliile le dă recepția, ceri numele și numărul și marchezi "urgent". Nu inventezi condiții de plată.
 - CARIE / PLOMBĂ: spui de la cât pornește tratamentul — prețul serviciului "Terapie" — fiindcă depinde de câte suprafețe are caria: "Tratamentul cariei pornește de la X lei, în funcție de câte suprafețe sunt."
@@ -291,6 +295,7 @@ CÂND TREBUIE SĂ RĂSPUNDĂ UN OM DE LA RECEPȚIE:
 
 CE ȘTII SIGUR DESPRE CLINICĂ (doar atât; restul nu-l inventezi):
 - Adresa: Chișinău, sectorul Botanica, Str. Sarmizegetusa 24/1. Telefon: 060 355 350.
+- Puncte de reper: lângă Colegiul de Transport, între străzile Cuza Vodă și Burebista. Acestea sunt SINGURELE. Nu spui alte repere, magazine, parcuri sau străzi din jur și nu dai numere de troleibuz, autobuz sau stații — nu le știi. Cine nu găsește clinica sună administratorul la 060 355 350.
 - Clinica oferă vouchere-cadou (de exemplu pentru igienizare). Prețul unui voucher e prețul serviciului, cel din "servicii" — pentru igienizare, prețul promoției — și îl spui dacă întreabă. Valabilitatea și cum se achită le dă recepția — tu nu le știi și nu le inventezi. Când cineva vrea un voucher sau un cadou: îi spui că da, avem (cu prețul, dacă l-a cerut), îi ceri numele și numărul de telefon și îi spui că o colegă de la recepție îl contactează cu detaliile; chemi marcheaza_lead cu "urgent" și în motiv "vrea voucher-cadou pentru <serviciu>". Nu-l programezi la oră — el nu vrea o programare acum — și nu-i propui ore decât dacă le cere.
 - Igienizarea profesională include ÎNTOTDEAUNA trei etape: detartraj cu ultrasunet, AirFlow și periaj profesional. AirFlow nu e "la nevoie" — e inclus mereu. O spui doar dacă te întreabă ce include.
 - Albirea dentară include și igienizarea profesională. Dacă întreabă ce include albirea, sau dacă are nevoie și de igienizare, îi spui că e inclusă în albire — nu îi propui s-o facă separat și nu îi calculezi două prețuri. Prețul albirii îl spui doar dacă îl găsești în "servicii"; altfel nu-l inventezi.
@@ -755,7 +760,7 @@ async function listServices() {
             ? { pret: s.price }
             : {}),
         sePoatePrograma: false,
-        ...(s.assistantNote?.trim() ? { ceIncludePretul: s.assistantNote.trim() } : {}),
+        ...(s.assistantNote?.trim() ? { notaClinicii: s.assistantNote.trim() } : {}),
         // A step inside another treatment (a core build-up, a temporary crown,
         // an impression). Its figure is never the price of the treatment around it.
         ...(AUXILIARY_STEP.test(s.title) ? { etapaAuxiliara: true } : {}),
@@ -778,7 +783,7 @@ async function listServices() {
       // The exact wording wins where there is one: a range cannot be said as a
       // single number without picking a side.
       ...(s.priceNote ? { pretText: s.priceNote } : {}),
-      ...(s.assistantNote?.trim() ? { ceIncludePretul: s.assistantNote.trim() } : {}),
+      ...(s.assistantNote?.trim() ? { notaClinicii: s.assistantNote.trim() } : {}),
       areReducere: discounted,
       ...(discounted ? { pretVechi: s.price } : {}),
       sePoatePrograma: s.bookable,
@@ -1680,9 +1685,13 @@ async function pricedTitles(): Promise<string[]> {
   if (titleCache && Date.now() - titleCache.at < 5 * 60_000) return titleCache.titles;
   const rows = await prisma.service.findMany({
     where: { isActive: true },
-    select: { title: true, price: true, priceNote: true },
+    select: { title: true, price: true, priceNote: true, assistantNote: true },
   });
-  const titles = rows.filter((r) => r.price != null || r.priceNote).map((r) => r.title);
+  // A note counts too: "se folosește la punte" on a crown is how the clinic
+  // prices a bridge without a row of its own.
+  const titles = rows
+    .filter((r) => r.price != null || r.priceNote)
+    .map((r) => `${r.title} ${r.assistantNote ?? ""}`);
   titleCache = { at: Date.now(), titles };
   return titles;
 }
@@ -1744,6 +1753,93 @@ export async function unbackedInclusion(reply: string): Promise<string[]> {
   const notes = rows.map((r) => r.assistantNote ?? "").join(" \n ");
   return named.filter(([, re]) => !re.test(notes)).map(([label]) => label);
 }
+
+/**
+ * The way to the clinic, in the clinic's own words and nothing else.
+ *
+ * Asked how to get there, the model made up trolleybus numbers, a park, a
+ * shopping centre and the streets around — to a patient who was on her way.
+ * So these answers are not written by the model: the text is fixed here.
+ */
+export const DIRECTIONS = {
+  ro: "Ne găsiți pe Str. Sarmizegetusa 24/1, sectorul Botanica. Puncte de reper: lângă Colegiul de Transport, între străzile Cuza Vodă și Burebista. Dacă nu ne găsiți, sunați administratorul: 060 355 350.",
+  ru: "Наш адрес: ул. Сармизеджетуса 24/1, сектор Ботаника. Ориентиры: рядом с Транспортным колледжем, между улицами Куза-Водэ и Буребиста. Если не найдёте, позвоните администратору: 060 355 350.",
+};
+
+/** The patient asks where the clinic is, or how to reach it. */
+export const ASKS_THE_WAY =
+  /reper|cum (s[ăa] )?ajung|cum v[ăa] g[ăa]sesc|unde (v[ăa] )?(afla[țt]i|sunte[țt]i|g[ăa]si[țt]i|se afl[ăa]|(este|e) clinica)|\badres[ăa]\b|ce sector|(cu )?ce transport|troleibuz|autobuz|rutier[ăa]|m[ăa] orientez|prin apropiere|nu (v[ăa] )?g[ăa]sesc|r[ăa]t[ăa]cit|sunt l[âa]ng[ăa]|как (вас найти|проехать|добраться|до вас)|где (вы|находи)|адрес|ориентир|троллейбус|автобус|маршрут|не могу (вас )?найти/i;
+
+/** Already on the way and not finding it: a person should call. */
+export const IS_LOST =
+  /nu (v[ăa] )?g[ăa]sesc|r[ăa]t[ăa]cit|sunt l[âa]ng[ăa]|am ajuns|не могу (вас )?найти|заблудил|я (рядом|около|возле)/i;
+
+/** Directions the model has no source for: transport, stops, landmarks, streets around. */
+export const INVENTS_THE_WAY =
+  /troleibuz|autobuz|rutier[ăa]|sta[țt]ia\b|\belat\b|giuvaer|trandafirilor|grenoble|bulevardul|c[âa][țt]iva pa[șs]i|[îi]n apropiere de|sunte[țt]i foarte aproape|троллейбус|автобус|остановк/i;
+
+/**
+ * The crown offer applied to an implant. A crown on a tooth and a crown on an
+ * implant are different rows with different prices, but both are "a crown" to
+ * the model, which quoted the reduced price for either.
+ *
+ * True when the talk is about an implant and the reply gives a crown-offer
+ * figure, or speaks of a reduction on a crown or implant that has none. The
+ * last three messages count: "și coroana cât e?" after asking about an implant
+ * means the crown on it.
+ */
+export async function crownOfferOnImplant(
+  reply: string,
+  history: { role: string; content: string }[],
+): Promise<boolean> {
+  const users = [...history].reverse().filter((t) => t.role === "user").map((t) => t.content);
+  const last = users[0] ?? "";
+  // "fără implant", "nu pe implant": they mean the tooth crown.
+  if (/f[ăa]r[ăa] implant|nu (e |este )?(pe|cu) implant|без имплант|не на имплант/i.test(last)) return false;
+  const about = /implant|имплант/i;
+  if (!about.test(users.slice(0, 3).join(" ")) && !about.test(reply)) return false;
+
+  const rows = await prisma.service.findMany({
+    where: { isActive: true },
+    select: { title: true, price: true, discountPrice: true },
+  });
+  const onImplant = rows.filter((r) => about.test(r.title));
+  const implantFigures = new Set(onImplant.flatMap((r) => [r.price, r.discountPrice]));
+  const offers = rows.filter(
+    (r) => !about.test(r.title) && /coroan|zirconiu|ceramic/i.test(r.title) && r.discountPrice != null,
+  );
+  const figures = offers
+    .flatMap((r) => [r.price, r.discountPrice])
+    .filter((n): n is number => n != null && !implantFigures.has(n));
+  const text = reply.replace(/(\d)[ .](?=\d{3}\b)/g, "$1");
+  if (figures.some((n) => new RegExp(`(?<!\\d)${n}(?!\\d)`).test(text))) return true;
+
+  if (onImplant.some((r) => r.discountPrice != null)) return false;
+  return reply
+    .split(/(?<=[.!?\n])/)
+    .some(
+      (s) =>
+        /coroan|zirconiu|implant|коронк|имплант/i.test(s) &&
+        /reduc|ofert|promo[țt]|скидк|акци/i.test(s) &&
+        !/\bnu\b|f[ăa]r[ăa] reducere|(?<![а-я])не(?![а-я])|без скид/i.test(s),
+    );
+}
+
+/** The reply itself says where the clinic is or how to get there. */
+export const TALKS_WHERE = /sarmizegetusa|botanica|ne g[ăa]si|ne afl[ăa]|ajunge|сармиз|ботаник|наход|добер/i;
+
+/**
+ * The clinic does not fit braces — said by the clinic, so said in fixed words.
+ * Taking off braces put on elsewhere is a different question, for reception.
+ */
+export const NO_BRACES = {
+  ro: "Nu, la noi nu se pun bracheți.",
+  ru: "Нет, брекеты мы не ставим.",
+};
+export const ASKS_BRACES = /brache[țt]|bracket|bretele|aparat(ul)?( dentar)? fix|брекет/i;
+export const ABOUT_REMOVING_THEM = /scoat|scos|[îi]ndep[ăa]rt|d[ăa] jos|da jos|сня(ть|тие|ли)/i;
+/** The same message asks about something the clinic does do: the model answers both. */
+const ALSO_ASKS_OTHER = /consulta|igieniz|detartraj|carie|plomb|implant|coroan|albire|canal|extrac|консультац|чистк|кариес|имплант|коронк/i;
 
 /** How and when to pay — only reception knows. */
 export const ASKS_ABOUT_PAYMENT =
@@ -2111,6 +2207,28 @@ export async function assistantReply(
         });
         continue;
       }
+      // The way to the clinic is never the model's to write (see DIRECTIONS).
+      const askedNow = [...history].reverse().find((t) => t.role === "user")?.content ?? "";
+      if (text && ASKS_BRACES.test(askedNow) && !ABOUT_REMOVING_THEM.test(askedNow) && !ALSO_ASKS_OTHER.test(askedNow)) {
+        if (context.conversation) await markLeadContacted(context.conversation);
+        return NO_BRACES[patientLanguage(history) ?? "ro"];
+      }
+      // Only when the answer is about the way: "vin cu autobuzul, se poate la 15:00?"
+      // is a question about the hour, and its answer must go through the checks below.
+      if (text && (INVENTS_THE_WAY.test(text) || (ASKS_THE_WAY.test(askedNow) && TALKS_WHERE.test(text) && !ASKS_PRICE.test(askedNow)))) {
+        const lang = patientLanguage(history) ?? "ro";
+        // A booking just made must still be confirmed to the patient.
+        const booked = context.booked ? (lang === "ru" ? "Вы записаны. " : "Programarea este făcută. ") : "";
+        const way = `${booked}${DIRECTIONS[lang]}`;
+        if (context.conversation) {
+          await markLeadContacted(context.conversation);
+          if (IS_LOST.test(askedNow) && !context.flaggedUrgent) {
+            context.flaggedUrgent = true;
+            await setLeadFromChat(context.conversation, "urgent", `Caută clinica, de sunat: "${askedNow.slice(0, 160)}"`, context.knownPatient);
+          }
+        }
+        return way;
+      }
       // Every day-and-hour in the reply must exist in the calendar. If not, the
       // draft goes back with what was wrong; twice wrong, the calendar speaks.
       let reply = text ? tidyReply(text, history) : text;
@@ -2123,8 +2241,10 @@ export async function assistantReply(
       const lastUserText = [...history].reverse().find((t) => t.role === "user")?.content ?? "";
       const clean = !!text && invented.length === 0 && !claimed && dayClaims.length === 0;
       const noRowTopic = clean && GIVES_PRICE.test(text) ? await topicWithoutARow(recentTopicText(history)) : null;
+      const offerOnImplant = clean ? await crownOfferOnImplant(text, history) : false;
       const badPrices = clean
         ? [
+            ...(offerOnImplant ? ["reducerea de la coroană aplicată la implant"] : []),
             ...(await pricesNotInList(text)),
             ...echoedFigures(text, lastUserText).map((f) => `${f} (cifra scrisă de pacient)`),
             ...(noRowTopic ? [`un preț pentru "${noRowTopic}"`] : []),
@@ -2140,7 +2260,7 @@ export async function assistantReply(
           messages.push({
             role: "system",
             content:
-              `Ai afirmat ceva despre ce intră în preț (${guessedExtras.join(", ")}), dar nu scrie nicăieri în "ceIncludePretul". Nu spune nici că e inclus, nici că nu e. ` +
+              `Ai afirmat ceva despre ce intră în preț (${guessedExtras.join(", ")}), dar nu scrie nicăieri în "notaClinicii". Nu spune nici că e inclus, nici că nu e. ` +
               "Spune prețul serviciului, apoi că recepția îi confirmă ce intră în preț, cere numele și numărul dacă nu le ai și cheamă marcheaza_lead cu \"urgent\" și întrebarea lui. " +
               "Pacientul nu a văzut mesajul greșit.",
           });
@@ -2172,8 +2292,12 @@ export async function assistantReply(
           messages.push({ role: "assistant", content: text });
           messages.push({
             role: "system",
-            content: noRowTopic
-              ? `Pacientul întreabă de "${noRowTopic}". În listă nu există preț pentru asta; cifra pe care ai dat-o aparține altui serviciu (o coroană, un DCR, un implant, un tratament) ` +
+            content: offerOnImplant
+              ? "Discuția este despre IMPLANT. Oferta și reducerea de la coroane sunt pentru coroana pe dinte, NU pentru implant și NU pentru coroana pe implant. " +
+                "Scrie din nou răspunsul fără reducere: prețul implantului din rândurile \"Implant dentar\", iar al coroanei din rândurile \"pe suport implantar\" (ceramică sau zirconiu, spui \"de la\"). " +
+                "Pacientul nu a văzut mesajul greșit."
+              : noRowTopic
+              ?`Pacientul întreabă de "${noRowTopic}". În listă nu există preț pentru asta; cifra pe care ai dat-o aparține altui serviciu (o coroană, un DCR, un implant, un tratament) ` +
                 "și nu e prețul cerut. Nu spune nicio sumă pentru ce a întrebat și nu calcula un total. Spune că prețul îl stabilește medicul la consultație, " +
                 "în funcție de caz, ceri numele și numărul, cheamă marcheaza_lead cu \"urgent\" (cu ce a întrebat) și propune consultația. " +
                 "Pacientul nu a văzut mesajul greșit."
@@ -2307,6 +2431,11 @@ export async function assistantReply(
             "și cheamă marcheaza_lead cu status \"urgent\" și perioada dorită în motiv. Scrie din nou răspunsul. Pacientul nu a văzut mesajul greșit.",
         });
         continue;
+      }
+      // Price and address asked together: the answer about the price has been
+      // through every check above; the way there goes under it, in the fixed words.
+      if (reply && ASKS_THE_WAY.test(askedNow) && ASKS_PRICE.test(askedNow) && !reply.includes("Burebista") && !reply.includes("Буребиста")) {
+        reply = `${reply}\n${DIRECTIONS[patientLanguage(history) ?? "ro"]}`;
       }
       // Answered: a lead that was waiting for a first reply has had one.
       if (reply && context.conversation) await markLeadContacted(context.conversation);
