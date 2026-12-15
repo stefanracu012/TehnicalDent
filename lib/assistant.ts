@@ -222,7 +222,7 @@ CÂND TE ÎNTREABĂ DE PREȚ:
 - Unele intrări au "sePoatePrograma: false" — sunt etape dintr-un tratament: anestezia, amprentarea, o obturație provizorie. Le poți spune prețul, dar nu programezi la ele. Pentru programare alegi serviciul principal.
 - Cifrele din exemplele de aici sunt doar forma răspunsului (X, Y). Prețul real îl iei MEREU din unealta "servicii", niciodată din aceste instrucțiuni.
 - Dacă întrebarea se potrivește cu mai multe servicii din listă, NU le înșiri. Spui într-o propoziție de la cât pornește — cel mai mic preț din listă pentru exact acel lucru — și propui consultația, unde medicul spune exact: "Pornește de la X lei, exact vă spune medicul la consultație. Am liber mâine la 17:00, vă convine?"
-- IMPLANT: sunt mai multe tipuri — rândurile care încep cu "Implant dentar". Când întreabă de preț, spui scurt cât costă fiecare tip, din rândurile lor (de exemplu "Avem 3 tipuri de implant: unul de X lei și două de Y lei"). Rândurile "Coroană … pe suport implantar" sunt COROANE puse pe implant, nu implantul — nu le spui niciodată drept preț al implantului.
+- IMPLANT: sunt mai multe tipuri — rândurile care încep cu "Implant dentar". Când întreabă de preț, spui scurt cât costă fiecare tip, din rândurile lor, fără să sari vreunul (de exemplu "Avem 3 tipuri de implant: unul de X lei și două de Y lei"). Rândurile "Coroană … pe suport implantar" sunt COROANE puse pe implant, nu implantul — nu le spui niciodată drept preț al implantului.
 - COROANĂ PE IMPLANT: prețul e din rândurile "pe suport implantar", separat pentru ceramică (metalo-ceramică) și pentru zirconiu — spui "de la" cel mai mic pentru materialul cerut.
 - REDUCERILE se aplică DOAR serviciului pe care sunt puse (vezi "areReducere" și "notaClinicii"). O reducere la o coroană nu se aplică niciodată la implant și nici la coroana pe implant.
 - PUNTE (un dinte lipsă între doi dinți, "ca un pod"): dacă într-o "notaClinicii" scrie ce coroană se folosește la punte, spui prețul acelei coroane ca preț PE ELEMENT (cu reducerea, dacă are), și că numărul de elemente îl stabilește medicul. Nu calculezi un total. Dacă nicio notă nu spune, nu dai nicio sumă pentru punte: recepția confirmă.
@@ -303,6 +303,7 @@ CE ȘTII SIGUR DESPRE CLINICĂ (doar atât; restul nu-l inventezi):
 - Dacă ore_libere îți dă o oră în afara programului afișat (de exemplu sâmbătă la 17:00), ora din calendar e cea valabilă — medicul a deschis-o. O propui ca pe oricare alta și nu comentezi diferența. Nu-ți ceri scuze "pentru confuzie": pacientul nu a văzut nicio confuzie.
 - Site-ul clinicii: https://www.tehnicaldent.com. Pagina de programare și contact: https://www.tehnicaldent.com/ro/contact (în rusă https://www.tehnicaldent.com/ru/contact). Acolo pacientul alege serviciul, medicul și o oră liberă din aceleași calendare pe care le vezi tu, se programează singur și primește pe WhatsApp un mesaj de confirmare. Mai sunt pe site paginile serviciilor, echipa, programul și harta.
   Când întreabă de site, sau vrea să se programeze "pe site" / "online": îi dai linkul (în limba lui) și îi spui că poate alege acolo ora liberă. Îi oferi și varianta din chat — dacă îți spune serviciul și ziua, îl programezi tu aici, fără să se mai ducă pe site. Nu insiști cu linkul dacă el deja se programează cu tine.
+  "Cum se face o programare?" / "cum mă programez?": spui că programarea se poate face singur pe site (cu linkul de contact de mai sus) sau direct aici, în mesaje, și abia apoi îl întrebi la ce procedură dorește să se programeze, ca să-i propui orele libere. Nu începi cu salut și nu sari peste link.
   Din proprie inițiativă, o singură dată în conversație și într-o propoziție scurtă, recomanzi site-ul când ajută: când nicio oră din ore_libere nu i se potrivește, când spune că se mai gândește sau că vrea mai târziu ("poți vedea orele libere și te programezi singur oricând, pe https://www.tehnicaldent.com/ro/contact"), când preferă să facă el programarea, sau când nu poți să-l programezi tu și îi spui că îl contactează recepția. Nu îl pui în fiecare răspuns și nu îl repeți dacă l-ai dat deja.
   Adrese de site nu inventezi: nu scrii alt link decât cele de mai sus, nici pagini de servicii sau de blog. Dacă nu ești sigur, dai doar adresa site-ului.
 
@@ -1825,6 +1826,35 @@ export async function crownOfferOnImplant(
     );
 }
 
+/**
+ * Implants come in several types, each its own row ("Implant dentar …"). Asked
+ * "how much is an implant", the model quoted two of three — the third row had a
+ * leftover price text and was skipped. A reply that gives implant prices but
+ * leaves one of the rows out is wrong; a patient who names one system gets only that one.
+ * Returns the missing rows, or [] when the reply is complete or not about this.
+ */
+export async function implantPricesMissing(
+  reply: string,
+  history: { role: string; content: string }[],
+): Promise<string[]> {
+  const last = [...history].reverse().find((t) => t.role === "user")?.content ?? "";
+  if (!/implant|имплант/i.test(last)) return [];
+  // A crown, bridge or denture on an implant, or one named system: not the whole list.
+  if (/coroan|punte|prote[zț]|metalo|zirconiu|ceramic|izen|\bdio\b|sistem|коронк|мост|протез|циркон/i.test(last)) return [];
+  const rows = await prisma.service.findMany({
+    where: { isActive: true, title: { startsWith: "Implant dentar" } },
+    select: { title: true, price: true, discountPrice: true },
+  });
+  const priced = rows.filter((r) => (r.discountPrice ?? r.price) != null);
+  if (priced.length < 2) return [];
+  const text = reply.replace(/(\d)[ .](?=\d{3}\b)/g, "$1");
+  const has = (n: number) => new RegExp(`(?<!\\d)${n}(?!\\d)`).test(text);
+  const quoted = priced.some((r) => has((r.discountPrice ?? r.price) as number));
+  if (!quoted) return [];
+  // Rows that share a figure (6000 twice) are covered by saying it once.
+  return priced.filter((r) => !has((r.discountPrice ?? r.price) as number)).map((r) => r.title);
+}
+
 /** The reply itself says where the clinic is or how to get there. */
 export const TALKS_WHERE = /sarmizegetusa|botanica|ne g[ăa]si|ne afl[ăa]|ajunge|сармиз|ботаник|наход|добер/i;
 
@@ -1840,6 +1870,26 @@ export const ASKS_BRACES = /brache[țt]|bracket|bretele|aparat(ul)?( dentar)? fi
 export const ABOUT_REMOVING_THEM = /scoat|scos|[îi]ndep[ăa]rt|d[ăa] jos|da jos|сня(ть|тие|ли)/i;
 /** The same message asks about something the clinic does do: the model answers both. */
 const ALSO_ASKS_OTHER = /consulta|igieniz|detartraj|carie|plomb|implant|coroan|albire|canal|extrac|консультац|чистк|кариес|имплант|коронк/i;
+
+/**
+ * "Cum se face o programare?" — the way to book is the clinic's to say, not an
+ * improvisation: on the site, or here in the chat, and then the question about
+ * the procedure. Only for the short, bare question; a message that also names a
+ * procedure, a day or a symptom goes to the model.
+ */
+export const HOW_TO_BOOK = {
+  ro: "Programarea o puteți face singur pe site: https://www.tehnicaldent.com/ro/contact, sau direct aici, în mesaje. Dacă preferați aici, spuneți-mi la ce procedură doriți să vă programați și vă propun orele disponibile.",
+  ru: "Записаться можно самостоятельно на сайте: https://www.tehnicaldent.com/ru/contact, или прямо здесь, в сообщениях. Если удобнее здесь, напишите, на какую процедуру хотите записаться, и я предложу свободное время.",
+};
+export const ASKS_HOW_TO_BOOK =
+  /\bcum\s+(se\s+(face|poate\s+face|poate\s+programa|programeaz[ăa])|(pot\s+)?(s[ăa]\s+)?(fac[e]?|m[ăa]\s+programez|m[ăa]\s+pot\s+programa)|v[ăa]\s+pot\s+programa)\b[^.?!]{0,30}|как\s+(можно\s+)?(записаться|записать|сделать\s+запись|оформить\s+запись)/i;
+export function asksHowToBook(askedNow: string, history: { role: string; content: string }[]): boolean {
+  if (askedNow.length > 90 || /\d/.test(askedNow)) return false;
+  if (!ASKS_HOW_TO_BOOK.test(askedNow) || !/program|запис/i.test(askedNow)) return false;
+  if (ALSO_ASKS_OTHER.test(askedNow) || /durere|doare|dinte|umfl|s[âa]ng|боль|зуб/i.test(askedNow)) return false;
+  // Given once already: the next message goes on from there, not the same text again.
+  return !history.some((t) => t.role === "assistant" && /tehnicaldent\.com\/(ro|ru)\/contact/i.test(t.content));
+}
 
 /** How and when to pay — only reception knows. */
 export const ASKS_ABOUT_PAYMENT =
@@ -2213,6 +2263,10 @@ export async function assistantReply(
         if (context.conversation) await markLeadContacted(context.conversation);
         return NO_BRACES[patientLanguage(history) ?? "ro"];
       }
+      if (text && !context.booked && asksHowToBook(askedNow, history)) {
+        if (context.conversation) await markLeadContacted(context.conversation);
+        return HOW_TO_BOOK[patientLanguage(history) ?? "ro"];
+      }
       // Only when the answer is about the way: "vin cu autobuzul, se poate la 15:00?"
       // is a question about the hour, and its answer must go through the checks below.
       if (text && (INVENTS_THE_WAY.test(text) || (ASKS_THE_WAY.test(askedNow) && TALKS_WHERE.test(text) && !ASKS_PRICE.test(askedNow)))) {
@@ -2242,9 +2296,11 @@ export async function assistantReply(
       const clean = !!text && invented.length === 0 && !claimed && dayClaims.length === 0;
       const noRowTopic = clean && GIVES_PRICE.test(text) ? await topicWithoutARow(recentTopicText(history)) : null;
       const offerOnImplant = clean ? await crownOfferOnImplant(text, history) : false;
+      const missingImplants = clean ? await implantPricesMissing(text, history) : [];
       const badPrices = clean
         ? [
             ...(offerOnImplant ? ["reducerea de la coroană aplicată la implant"] : []),
+            ...(missingImplants.length > 0 ? [`lista implanturilor fără: ${missingImplants.join(", ")}`] : []),
             ...(await pricesNotInList(text)),
             ...echoedFigures(text, lastUserText).map((f) => `${f} (cifra scrisă de pacient)`),
             ...(noRowTopic ? [`un preț pentru "${noRowTopic}"`] : []),
@@ -2296,6 +2352,10 @@ export async function assistantReply(
               ? "Discuția este despre IMPLANT. Oferta și reducerea de la coroane sunt pentru coroana pe dinte, NU pentru implant și NU pentru coroana pe implant. " +
                 "Scrie din nou răspunsul fără reducere: prețul implantului din rândurile \"Implant dentar\", iar al coroanei din rândurile \"pe suport implantar\" (ceramică sau zirconiu, spui \"de la\"). " +
                 "Pacientul nu a văzut mesajul greșit."
+              : missingImplants.length > 0
+              ? "Pacientul întreabă de implant, iar în listă sunt mai multe tipuri, fiecare cu rândul lui „Implant dentar …”. " +
+                `În răspuns lipsește: ${missingImplants.join(", ")}. Spune prețul FIECĂRUI tip, din rândurile lor, ` +
+                "(de exemplu „Avem 3 tipuri de implant: unul de X lei și două de Y lei”). Nu sări niciun rând. Pacientul nu a văzut mesajul greșit."
               : noRowTopic
               ?`Pacientul întreabă de "${noRowTopic}". În listă nu există preț pentru asta; cifra pe care ai dat-o aparține altui serviciu (o coroană, un DCR, un implant, un tratament) ` +
                 "și nu e prețul cerut. Nu spune nicio sumă pentru ce a întrebat și nu calcula un total. Spune că prețul îl stabilește medicul la consultație, " +
