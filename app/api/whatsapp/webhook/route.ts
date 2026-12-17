@@ -40,6 +40,8 @@ interface WaMessage {
   timestamp: string;
   type: string;
   text?: { body: string };
+  image?: { id: string; caption?: string };
+  reaction?: { emoji?: string };
   button?: { text: string; payload: string };
   interactive?: {
     button_reply?: { id: string; title: string };
@@ -74,7 +76,8 @@ function messageText(m: WaMessage): string {
     m.button?.text ||
     m.interactive?.button_reply?.title ||
     m.interactive?.list_reply?.title ||
-    `[${m.type}]`
+    m.reaction?.emoji ||
+    (m.image?.caption ? `[image] ${m.image.caption}` : `[${m.type}]`)
   );
 }
 
@@ -140,6 +143,9 @@ export async function POST(request: Request) {
       const value = change.value;
 
       for (const msg of value.messages || []) {
+        // A reaction taken back arrives as a reaction with no emoji. Nothing was said.
+        if (msg.type === "reaction" && !msg.reaction?.emoji) continue;
+
         // Meta retries webhook delivery on failure — skip messages we already stored.
         const already = await prisma.whatsAppMessage.findFirst({
           where: { waMessageId: msg.id },
@@ -160,6 +166,7 @@ export async function POST(request: Request) {
             phone,
             direction: "in",
             body: text,
+            media: msg.image?.id ? [`wa:${msg.image.id}`] : [],
             waMessageId: msg.id,
             patientId: patient?.id,
           },
@@ -220,7 +227,7 @@ export async function POST(request: Request) {
               where: { phone },
               orderBy: { createdAt: "desc" },
               take: 60,
-              select: { direction: true, body: true, createdAt: true },
+              select: { direction: true, body: true, media: true, createdAt: true },
             });
 
             const answer = await assistantReply(
@@ -229,6 +236,7 @@ export async function POST(request: Request) {
                 .map((m) => ({
                   role: m.direction === "in" ? ("user" as const) : ("assistant" as const),
                   content: m.body,
+                  media: m.media,
                   at: m.createdAt,
                 })),
               patient ? { name: patient.name, phone } : null,

@@ -519,6 +519,7 @@ model WhatsAppMessage {
   phone       String            // E.164, e.g. +37360123456
   direction   WhatsAppDirection
   body        String
+  media       String[]          // photos sent with it, as "wa:<media id>"
   waMessageId String?           // Meta's message id, for dedup
   patientId   String?           @db.ObjectId
   createdAt   DateTime          @default(now())
@@ -544,6 +545,7 @@ model SocialMessage {
   senderName    String?           // profile name, when the API exposes it
   direction     WhatsAppDirection // same in/out meaning
   body          String
+  media         String[]          // photos sent with it, as Meta CDN links
   metaMessageId String?           // for dedup across webhook retries
   // Which Page or Instagram account received it. Older rows predate this and
   // are null, which is why they cannot be sorted by origin after the fact.

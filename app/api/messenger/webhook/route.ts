@@ -38,7 +38,7 @@ interface MessagingEvent {
   message?: {
     mid: string;
     text?: string;
-    attachments?: { type: string }[];
+    attachments?: { type: string; payload?: { url?: string; sticker_id?: number } }[];
     is_echo?: boolean;
   };
   postback?: { title: string; payload: string };
@@ -72,11 +72,28 @@ function belongsToClinic(entryId: string): boolean {
   return owned.includes(entryId);
 }
 
+/** Messenger's thumbs-up button, in its three sizes. */
+const LIKE_STICKERS = new Set(["369239263222822", "369239343222814", "369239383222810"]);
+
 function eventText(m: MessagingEvent): string {
   if (m.message?.text) return m.message.text;
-  if (m.message?.attachments?.length) return `[${m.message.attachments[0].type}]`;
+  const first = m.message?.attachments?.[0];
+  if (first) {
+    // A sticker is delivered as an image; taken for one, a thumbs-up was
+    // answered with "am primit poza".
+    const sticker = first.payload?.sticker_id;
+    if (sticker) return LIKE_STICKERS.has(String(sticker)) ? "👍" : "[sticker]";
+    return `[${first.type}]`;
+  }
   if (m.postback) return m.postback.title;
   return "[mesaj necunoscut]";
+}
+
+/** Links to the photos in the message. A sticker arrives as an image too, and isn't one. */
+function eventImages(m: MessagingEvent): string[] {
+  return (m.message?.attachments ?? [])
+    .filter((a) => a.type === "image" && a.payload?.url && !a.payload.sticker_id)
+    .map((a) => a.payload!.url!);
 }
 
 // Looks up the sender's display name once per conversation. Reuses whatever
@@ -268,6 +285,7 @@ export async function POST(request: Request) {
           senderName,
           direction: "in",
           body: text,
+          media: eventImages(event),
           metaMessageId: event.message?.mid,
           pageId: entry.id,
         },
@@ -296,13 +314,14 @@ export async function POST(request: Request) {
             where: { channel, senderId: event.sender.id },
             orderBy: { createdAt: "desc" },
             take: 60,
-            select: { direction: true, body: true, createdAt: true },
+            select: { direction: true, body: true, media: true, createdAt: true },
           });
 
           const answer = await assistantReply(
             recent.reverse().map((m) => ({
               role: m.direction === "in" ? ("user" as const) : ("assistant" as const),
               content: m.body,
+              media: m.media,
               at: m.createdAt,
             })),
             null,
